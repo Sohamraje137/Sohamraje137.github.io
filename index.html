@@ -1,396 +1,87 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Soham Patil — Applied AI Engineer</title>
-<meta name="description" content="Soham Patil is an Applied AI engineer in New York building document intelligence, retrieval, evaluation, and GenAI platform systems at Morgan Stanley.">
-<meta property="og:title" content="Soham Patil — Applied AI Engineer">
-<meta property="og:description" content="Document intelligence, agentic RAG, entity resolution, evaluation harnesses, and full-stack product engineering.">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://sohamraje137.github.io/">
+<meta name="description" content="Soham Patil builds document intelligence, retrieval, and evaluation systems for financial workflows.">
 <style>
-:root{
-  --bg:#faf7f0; --bg-soft:#f3ecdf; --surface:#fffdf8; --ink:#1d1a16; --muted:#665d52;
-  --line:#ddd0bc; --accent:#435c3a; --accent-soft:#e4ead9; --warm:#b7791f; --warm-soft:#f4e3bd;
-  --radius:22px; --shadow:0 18px 50px rgba(74,55,32,.12);
-}
-*{box-sizing:border-box} html{scroll-behavior:smooth;scroll-padding-top:28px}
-html,body{overflow-x:clip} body{margin:0;background:
-  radial-gradient(900px 520px at 8% -5%,rgba(183,121,31,.14),transparent 62%),
-  radial-gradient(760px 520px at 96% 8%,rgba(67,92,58,.13),transparent 60%),
-  var(--bg);color:var(--ink);
-  font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
-  line-height:1.65;-webkit-font-smoothing:antialiased}
-a{color:inherit} img,svg{max-width:100%} ::selection{background:var(--warm-soft)}
-.skip{position:absolute;left:-999px}.skip:focus{left:16px;top:16px;background:var(--ink);color:white;padding:10px 14px;border-radius:10px;z-index:50}
-.layout{width:min(1240px,100%);margin:0 auto;display:grid;grid-template-columns:400px minmax(0,1fr);gap:72px;padding:0 48px}
-.sidebar{position:sticky;top:0;height:100svh;padding:72px 0 48px;display:flex;flex-direction:column}
-.avatar{width:76px;height:76px;border-radius:24px;display:grid;place-items:center;background:var(--ink);color:var(--bg);
-  font-family:Georgia,serif;font-size:30px;letter-spacing:-.04em;box-shadow:var(--shadow);margin-bottom:28px}
-h1{font-size:clamp(44px,5vw,64px);line-height:.98;letter-spacing:-.055em;margin:0;font-weight:780}
-.role{font-size:21px;line-height:1.35;margin:16px 0 0;font-weight:650;color:var(--accent)}
-.intro{color:var(--muted);font-size:16.5px;margin:20px 0 0;max-width:340px}
-.availability{display:inline-flex;align-items:center;gap:9px;margin-top:24px;padding:8px 12px;border:1px solid var(--line);
-  border-radius:999px;background:rgba(255,253,248,.72);font-size:13px;font-weight:700;width:fit-content}
-.dot{width:9px;height:9px;border-radius:50%;background:#5d8a4c;box-shadow:0 0 0 5px var(--accent-soft)}
-nav{margin-top:44px;display:grid;gap:4px}
-nav a{display:flex;align-items:center;gap:14px;text-decoration:none;color:var(--muted);font-size:13px;font-weight:800;
-  letter-spacing:.14em;text-transform:uppercase;padding:8px 0;transition:color .2s}
-nav a:before{content:"";width:34px;height:1px;background:var(--line);transition:.25s}
-nav a:hover,nav a.active{color:var(--ink)} nav a:hover:before,nav a.active:before{width:58px;background:var(--accent)}
-.socials{margin-top:auto;display:flex;gap:10px;flex-wrap:wrap}
-.socials a,.button{text-decoration:none;border:1px solid var(--line);background:rgba(255,253,248,.78);border-radius:999px;
-  padding:10px 15px;font-weight:750;font-size:14px;transition:.2s}
-.socials a:hover,.button:hover{transform:translateY(-2px);border-color:var(--accent);color:var(--accent)}
-.button.primary{background:var(--ink);border-color:var(--ink);color:var(--bg)} .button.primary:hover{color:white}
-main{padding:72px 0 56px;min-width:0}
-section{padding:26px 0 74px} section+section{border-top:1px solid var(--line);padding-top:64px}
-.section-label{display:none}
-h2{font-size:clamp(32px,4vw,46px);line-height:1.05;letter-spacing:-.04em;margin:0 0 18px}
-.lead{font-size:19px;line-height:1.65;color:#3e372f;max-width:720px}
-p{color:var(--muted)} strong{color:var(--ink)}
-.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:34px}
-.metric{background:rgba(255,253,248,.78);border:1px solid var(--line);border-radius:18px;padding:18px}
-.metric b{display:block;font-size:28px;line-height:1;letter-spacing:-.04em;color:var(--accent)}
-.metric span{display:block;margin-top:8px;color:var(--muted);font-size:13px;line-height:1.4}
-.focus{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
-.focus div{border-radius:18px;padding:18px;background:var(--bg-soft);border:1px solid transparent}
-.focus h3{margin:0 0 6px;font-size:16px}.focus p{margin:0;font-size:14px}
-.project{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:28px;padding:30px;border:1px solid var(--line);
-  border-radius:var(--radius);background:rgba(255,253,248,.82);margin-top:18px;transition:.25s}
-.project:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:#c9b896}
-.project.featured{background:linear-gradient(135deg,rgba(255,253,248,.96),rgba(243,236,223,.9))}
-.kicker{font-size:12px;font-weight:850;letter-spacing:.14em;text-transform:uppercase;color:var(--warm);margin:0 0 8px}
-.project h3{font-size:27px;line-height:1.15;letter-spacing:-.03em;margin:0}
-.project .summary{font-size:16px;margin:12px 0 0}
-.case{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:22px}
-.case div{border-top:2px solid var(--accent-soft);padding-top:10px}.case b{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
-.case p{font-size:14px;margin:5px 0 0}
-.tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:20px}
-.tag{font-size:12px;font-weight:750;color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:5px 9px}
-.diagram{align-self:stretch;min-height:230px;border-radius:18px;background:
-  linear-gradient(rgba(67,92,58,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(67,92,58,.07) 1px,transparent 1px),#f8f2e6;
-  background-size:22px 22px;border:1px solid var(--line);padding:18px;display:flex;flex-direction:column;justify-content:center;gap:10px}
-.node{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:13px;font-weight:800;line-height:1.3;box-shadow:0 6px 18px rgba(74,55,32,.07)}
-.node small{display:block;color:var(--muted);font-weight:600;margin-top:2px}
-.arrow{text-align:center;color:var(--warm);font-weight:900;line-height:.7}
-.split{display:grid;grid-template-columns:1fr 1fr;gap:12px}.split .node{text-align:center}
-.experience{display:grid;gap:0;margin-top:10px}
-.job{display:grid;grid-template-columns:150px minmax(0,1fr);gap:28px;padding:28px 0;border-bottom:1px solid var(--line)}
-.job:last-child{border-bottom:0}.date{color:var(--muted);font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding-top:4px}
-.job h3{font-size:21px;margin:0;letter-spacing:-.02em}.job h3 span{color:var(--accent)}
-.job ul{margin:12px 0 0;padding-left:19px;color:var(--muted)} .job li{margin:6px 0}
-.archive{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px}
-.archive a{text-decoration:none;border:1px solid var(--line);border-radius:18px;padding:20px;background:rgba(255,253,248,.72);transition:.2s}
-.archive a:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:#c9b896}
-.archive h3{margin:0;font-size:18px}.archive p{font-size:14px;margin:8px 0 0}.archive .meta{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--warm)}
-.skills{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:22px}
-.skill{border:1px solid var(--line);border-radius:18px;padding:20px;background:rgba(255,253,248,.72)}
-.skill h3{margin:0 0 12px;font-size:16px}.skill p{margin:0;font-size:14.5px}
-.education{display:grid;grid-template-columns:1.2fr .8fr;gap:14px;margin-top:22px}
-.panel{border-radius:20px;padding:24px;background:var(--bg-soft)} .panel h3{margin:0 0 8px;font-size:20px}.panel p{margin:0}
-.rank{display:flex;justify-content:space-between;gap:18px;padding:10px 0;border-bottom:1px dashed var(--line)} .rank:last-child{border:0}
-.rank b{color:var(--accent)}
-.contact{border-radius:28px;background:var(--ink);color:var(--bg);padding:clamp(28px,5vw,48px);overflow:hidden;position:relative}
-.contact:after{content:"SP";position:absolute;right:-8px;bottom:-58px;font-family:Georgia,serif;font-size:190px;line-height:1;color:rgba(250,247,240,.07)}
-.contact h2{color:var(--bg);max-width:560px}.contact p{color:#d9cfbd;max-width:620px;position:relative;z-index:1}
-.contact .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px;position:relative;z-index:1}
-.contact .button{background:var(--bg);border-color:var(--bg);color:var(--ink)}
-.contact .button.secondary{background:transparent;color:var(--bg)}
-footer{color:var(--muted);font-size:13px;padding:8px 0 0;display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
-.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}.reveal.visible{opacity:1;transform:none}
-@media(max-width:1020px){
-  .layout{grid-template-columns:330px minmax(0,1fr);gap:44px;padding:0 34px}
-  .project{grid-template-columns:1fr}.diagram{min-height:auto}.metrics{grid-template-columns:1fr 1fr}
-}
-@media(max-width:820px){
-  .layout{display:block;padding:0 22px}
-  .sidebar{position:relative;height:auto;padding:42px 0 30px}
-  .avatar{width:62px;height:62px;border-radius:19px;font-size:24px;margin-bottom:22px}
-  h1{font-size:52px}.intro{max-width:620px}
-  nav{position:sticky;top:0;z-index:20;display:flex;gap:6px;overflow-x:auto;margin:30px -22px 0;padding:10px 22px;
-    background:rgba(250,247,240,.92);backdrop-filter:blur(14px);border-block:1px solid var(--line);scrollbar-width:none}
-  nav::-webkit-scrollbar{display:none}
-  nav a{flex:0 0 auto;padding:8px 12px;border-radius:999px;background:rgba(255,253,248,.8);border:1px solid var(--line);font-size:11px}
-  nav a:before{display:none} nav a.active{background:var(--ink);color:var(--bg)}
-  .socials{margin-top:22px} main{padding:22px 0 44px} section{padding-bottom:56px}
-  .section-label{display:block;font-size:12px;font-weight:850;letter-spacing:.16em;text-transform:uppercase;color:var(--warm);margin:0 0 10px}
-}
-@media(max-width:620px){
-  .layout{padding:0 18px} nav{margin-inline:-18px;padding-inline:18px}
-  h1{font-size:46px}.role{font-size:19px}.lead{font-size:17.5px}
-  .metrics,.focus,.case,.archive,.skills,.education{grid-template-columns:1fr}
-  .project{padding:22px}.project h3{font-size:24px}
-  .job{grid-template-columns:1fr;gap:8px;padding:24px 0}.date{padding:0}
-  .contact{border-radius:22px}.socials a{flex:1;text-align:center}
-}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}*{transition:none!important}}
+:root{--bg:#faf7f0;--ink:#20231f;--muted:#68675f;--line:#ded5c7;--accent:#435c3a;--warm:#b7791f}
+*{box-sizing:border-box}html{scroll-behavior:smooth}html,body{overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.65}
+a{color:inherit}.wrap{width:min(1060px,calc(100% - 48px));margin:auto}
+header{position:sticky;top:0;z-index:10;background:rgba(250,247,240,.92);backdrop-filter:blur(14px);border-bottom:1px solid rgba(222,213,199,.7)}
+.nav{height:72px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.brand{font-weight:850;letter-spacing:-.03em;text-decoration:none}.brand span{color:var(--accent)}
+.links{display:flex;gap:28px}.links a{color:var(--muted);text-decoration:none;font-size:14px;font-weight:650}.links a:hover{color:var(--ink)}
+.hero{padding:128px 0 110px}.eyebrow{color:var(--warm);font-size:12px;font-weight:850;letter-spacing:.17em;text-transform:uppercase}
+h1{font-size:clamp(56px,8vw,104px);line-height:.96;letter-spacing:-.065em;margin:24px 0 30px;max-width:900px}
+h1 em{font-family:Georgia,serif;font-weight:500;color:var(--accent)}
+.lede{font-size:clamp(20px,2.4vw,27px);line-height:1.5;color:#45473f;max-width:760px;margin:0}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:42px}.button{display:inline-flex;padding:13px 20px;border-radius:999px;border:1px solid var(--ink);text-decoration:none;font-weight:750}.button.primary{background:var(--ink);color:var(--bg)}
+.meta{display:flex;gap:28px;flex-wrap:wrap;margin-top:64px;color:var(--muted);font-size:14px}.meta span{border-top:1px solid var(--line);padding-top:12px;min-width:180px}.meta b{display:block;color:var(--ink);font-size:20px}
+section{padding:104px 0;border-top:1px solid var(--line)}
+.head{display:grid;grid-template-columns:220px 1fr;gap:56px;margin-bottom:64px}.head h2{font-size:clamp(38px,5vw,58px);line-height:1.05;letter-spacing:-.045em;margin:0}.head p{color:var(--muted);max-width:620px;margin:18px 0 0;font-size:18px}
+.work,.job{display:grid;grid-template-columns:220px 1fr;gap:56px;padding:46px 0;border-top:1px solid var(--line)}
+.work:first-of-type,.job:first-of-type{border-top:0;padding-top:0}
+.side{color:var(--muted);font-size:14px}.side b{display:block;color:var(--accent);margin-bottom:8px}
+.work h3{font-size:clamp(28px,3.4vw,40px);line-height:1.12;letter-spacing:-.035em;margin:0 0 16px}.work p{color:#4c4e46;font-size:18px;max-width:700px;margin:0}
+.outcome{margin-top:24px!important;color:var(--ink)!important;font-weight:700}.tags{margin-top:22px;color:var(--muted);font-size:14px}
+.about{max-width:780px;font-size:21px;line-height:1.75}.about p{margin:0 0 28px}.about strong{color:var(--accent)}
+.job{padding:34px 0}.job h3{font-size:24px;margin:0 0 8px;letter-spacing:-.025em}.job p{color:var(--muted);margin:0;max-width:680px}
+.projects{display:grid;grid-template-columns:1fr 1fr;column-gap:64px}.project{padding:28px 0;border-top:1px solid var(--line);text-decoration:none}.project h3{margin:0 0 8px;font-size:21px}.project p{margin:0;color:var(--muted)}.project:hover h3{color:var(--accent)}
+.skills{display:grid;grid-template-columns:1fr 1fr;gap:48px 72px}.skill h3{margin:0 0 10px;font-size:20px}.skill p{margin:0;color:var(--muted)}
+.contact{padding-bottom:128px}.contact h2{font-size:clamp(48px,7vw,84px);line-height:1;letter-spacing:-.055em;margin:20px 0 28px;max-width:820px}.contact p{font-size:20px;color:var(--muted);max-width:680px}
+footer{border-top:1px solid var(--line);padding:32px 0 44px;color:var(--muted);font-size:14px}.foot{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+:focus-visible{outline:3px solid rgba(183,121,31,.5);outline-offset:3px}
+@media(max-width:760px){.wrap{width:calc(100% - 40px)}.links{display:none}.hero{padding:76px 0 72px}h1{font-size:56px}.lede{font-size:20px}.meta{display:grid;grid-template-columns:1fr 1fr}section{padding:72px 0}.head,.work,.job{grid-template-columns:1fr;gap:18px}.head{margin-bottom:42px}.work{padding:38px 0}.projects,.skills{grid-template-columns:1fr}.contact{padding-bottom:88px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body>
+<header><div class="wrap nav"><a class="brand" href="#top">Soham Patil<span>.</span></a><nav class="links"><a href="#work">Work</a><a href="#about">About</a><a href="#experience">Experience</a><a href="#contact">Contact</a></nav></div></header>
+<main id="top" class="wrap">
+<div class="hero"><div class="eyebrow">Applied AI Engineer · New York</div>
+<h1>I build AI systems that work in <em>real workflows.</em></h1>
+<p class="lede">Document intelligence, retrieval, and evaluation systems for complex financial work. Currently leading Applied AI platform work at Morgan Stanley.</p>
+<div class="actions"><a class="button primary" href="#work">Selected work</a><a class="button" href="https://github.com/Sohamraje137">GitHub ↗</a><a class="button" href="https://www.linkedin.com/in/soham-patil-137/">LinkedIn ↗</a></div>
+<div class="meta"><span><b>100+</b>developers enabled</span><span><b>96.46%</b>document NER accuracy</span><span><b>35%</b>PDF volume reduced</span><span><b>CPU</b>classification, no GPU</span></div></div>
 
-/* WordPress-theme polish pass: global rhythm, boxed profile, timeline, print */
-.progress{position:fixed;inset:0 auto auto 0;height:3px;width:0;background:linear-gradient(90deg,var(--accent),var(--warm));z-index:60}
-.sidebar:before{content:"";position:absolute;left:-70px;top:34px;width:250px;height:250px;border:1px solid rgba(183,121,31,.28);border-radius:50%;pointer-events:none}
-.sidebar:after{content:"";position:absolute;left:-34px;top:70px;width:178px;height:178px;border:1px dashed rgba(67,92,58,.25);border-radius:50%;pointer-events:none}
-.sidebar>*{position:relative;z-index:1}
-.currently{margin-top:26px;border:1px solid var(--line);background:rgba(255,253,248,.72);border-radius:18px;padding:16px}
-.currently b{display:block;font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--warm);margin-bottom:6px}
-.currently p{margin:0;font-size:14px;line-height:1.55}
-h2{position:relative} h2:after{content:"";display:block;width:54px;height:3px;border-radius:99px;background:linear-gradient(90deg,var(--accent),var(--warm));margin-top:16px}
-.project{overflow:hidden}.project:before{content:"";position:absolute;inset:0 0 auto;height:4px;background:linear-gradient(90deg,var(--accent),var(--warm));opacity:.85}
-.project .diagram{transition:transform .25s}.project:hover .diagram{transform:translateY(-3px)}
-.experience{position:relative}.experience:before{content:"";position:absolute;left:149px;top:34px;bottom:34px;width:1px;background:linear-gradient(var(--line),transparent)}
-.job{position:relative}.job:before{content:"";position:absolute;left:144px;top:36px;width:11px;height:11px;border-radius:50%;background:var(--bg);border:3px solid var(--accent);z-index:1}
-.archive a{position:relative;padding-right:52px}.archive a:after{content:"↗";position:absolute;right:20px;top:18px;color:var(--accent);font-weight:900;transition:.2s}.archive a:hover:after{transform:translate(3px,-3px)}
-.skill,.panel,.metric,.focus div{transition:.2s}.skill:hover,.panel:hover,.metric:hover,.focus div:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(74,55,32,.09)}
-:focus-visible{outline:3px solid rgba(183,121,31,.55);outline-offset:3px;border-radius:8px}
-.to-top{position:fixed;right:18px;bottom:18px;z-index:40;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:900;box-shadow:var(--shadow);opacity:0;pointer-events:none;transform:translateY(8px);transition:.25s}
-.to-top.show{opacity:1;pointer-events:auto;transform:none}
-@media(max-width:820px){.currently{display:none}.experience:before{display:none}.job:before{display:none}.sidebar:before{left:auto;right:-90px;top:10px}.sidebar:after{left:auto;right:-48px;top:52px}}
-@media print{nav,.socials,.to-top,.progress,.contact .actions{display:none!important}.layout{display:block;padding:0}.sidebar{position:static;height:auto;padding:24px 0}main{padding:0}section{break-inside:avoid;padding-bottom:32px}.project{box-shadow:none}body{background:white}}
-</style>
-</head>
-<body>
-<div class="progress" id="progress"></div>
-<a class="skip" href="#about">Skip to content</a>
-<div class="layout">
-  <aside class="sidebar">
-    <div class="avatar" aria-hidden="true">SP</div>
-    <h1>Soham Patil</h1>
-    <p class="role">Applied AI Engineer<br>at Morgan Stanley</p>
-    <p class="intro">I build document intelligence, retrieval, and evaluation systems that turn complex financial workflows into reliable software.</p>
-    <div class="currently"><b>Currently</b><p>Leading Applied AI platform and document-intelligence work at Morgan Stanley in New York.</p></div>
-    <div class="availability"><span class="dot"></span> New York · Applied AI · Full-stack</div>
-    <nav aria-label="Portfolio sections">
-      <a href="#about" class="active">About</a>
-      <a href="#work">Selected work</a>
-      <a href="#experience">Experience</a>
-      <a href="#projects">Projects</a>
-      <a href="#skills">Skills</a>
-      <a href="#contact">Contact</a>
-    </nav>
-    <div class="socials">
-      <a href="https://github.com/Sohamraje137">GitHub ↗</a>
-      <a href="https://www.linkedin.com/in/soham-shashikant-patil-a63b64133/">LinkedIn ↗</a>
-      <a href="mailto:sohampatil798@gmail.com">Email ↗</a>
-    </div>
-  </aside>
+<section id="work"><div class="head"><div class="eyebrow">Selected work</div><div><h2>Systems, not demos.</h2><p>The strongest thread in my recent work is a connected Applied AI stack: extract the right context, resolve the right entity, classify what matters, and evaluate the result.</p></div></div>
+<article class="work"><div class="side"><b>GenAI Platform</b>Director, Applied AI<br>Oct 2024 — Present</div><div><h3>One foundation for many AI use cases</h3><p>Consolidated four AI capabilities into centralized, fully in-house, on-prem platforms so teams could adopt GenAI through reusable patterns instead of rebuilding retrieval, extraction, and agent plumbing.</p><p class="outcome">Enabled GenAI access and patterns for 100+ developers.</p><div class="tags">Platform engineering · Agentic RAG · On-prem AI</div></div></article>
+<article class="work"><div class="side"><b>Document Extraction</b>Tech Lead, Applied AI<br>Oct 2024 — Present</div><div><h3>Structured data from difficult documents</h3><p>Agentic extraction across credit agreements, financials, LSAs, SFAs, IC memos, and borrowing bases, using document-set retrieval to find the right context before extracting fields.</p><p class="outcome">A reusable extraction path across multiple financial document types.</p><div class="tags">LangGraph · Claude Agent SDK · ReAct · Postgres vectors</div></div></article>
+<article class="work"><div class="side"><b>Harness Optimization</b>Tech Lead, Applied AI<br>Mar 2026 — Present</div><div><h3>Evaluation loops that improve the system</h3><p>A harness that develops prompts and tools from ground truth and documents, then tunes RAG hyperparameters in a test-set-scored loop.</p><p class="outcome">Domain questions surface gaps between model and business understanding.</p><div class="tags">Evaluation · Prompt optimization · RAG tuning</div></div></article>
+<article class="work"><div class="side"><b>Entity Enrichment</b>Tech Lead, Applied AI</div><div><h3>Resolving ambiguous entities</h3><p>Candidate retrieval and reranking for ambiguous matches, combining vector search, cross-encoders, ColBERT MaxSim, and LLM adjudication.</p><p class="outcome">Surpassed Splink accuracy.</p><div class="tags">Entity resolution · ColBERT · Cross-encoders</div></div></article>
+<article class="work"><div class="side"><b>Classification</b>Tech Lead, NLP</div><div><h3>Small model, serious quality</h3><p>Fine-tuned a small Laya model for email classification and reranking through synthetic data, logit manipulation, and occlusion probes.</p><p class="outcome">Accuracy on par with GPT-6-Luna, deployed on CPU with no GPU.</p><div class="tags">Fine-tuning · Synthetic data · CPU inference</div></div></article>
+</section>
 
-  <main>
-    <section id="about" class="reveal">
-      <p class="section-label">About</p>
-      <h2>AI systems with<br>product discipline.</h2>
-      <p class="lead">My work sits where <strong>models, documents, retrieval, and engineering judgement</strong> meet. I have led systems for extracting structured data from financial documents, resolving ambiguous entities, classifying and reranking information, and improving prompts and tools through measured evaluation loops.</p>
-      <p>Before Applied AI, I built full-stack lending software and deep-learning document pipelines. That mix matters: I care about model quality, but also about the interface, the failure mode, the audit trail, and whether another engineer can reuse the system without rebuilding it.</p>
-      <div class="metrics">
-        <div class="metric"><b>100+</b><span>developers enabled by the GenAI platform</span></div>
-        <div class="metric"><b>96.46%</b><span>accuracy from fine-tuned document NER</span></div>
-        <div class="metric"><b>35%</b><span>PDF volume reduced through duplicate detection</span></div>
-        <div class="metric"><b>CPU</b><span>classification and reranking without GPU deployment</span></div>
-      </div>
-      <div class="focus">
-        <div><h3>Document intelligence</h3><p>Extraction over credit agreements, financials, memos, and borrowing bases.</p></div>
-        <div><h3>Retrieval &amp; ranking</h3><p>Vector search, sparse search, cross-encoders, ColBERT, and LLM adjudication.</p></div>
-        <div><h3>Evaluation systems</h3><p>Ground-truth loops that tune prompts, tools, chunking, and retrieval choices.</p></div>
-      </div>
-    </section>
+<section id="about"><div class="head"><div class="eyebrow">About</div><div><h2>Model quality is only part of the job.</h2></div></div>
+<div class="about"><p>My work sits where <strong>models, documents, retrieval, and engineering judgement</strong> meet.</p><p>Before Applied AI, I built full-stack lending software and deep-learning document pipelines. That mix matters: I care about the interface, the failure mode, the audit trail, and whether another engineer can reuse the system without rebuilding it.</p></div></section>
 
-    <section id="work" class="reveal">
-      <p class="section-label">Selected work</p>
-      <h2>Selected work</h2>
-      <p class="lead">The strongest thread in my recent work is a connected Applied AI stack: extract the right context, resolve the right entity, classify what matters, evaluate the system, and make the capability reusable.</p>
+<section id="experience"><div class="head"><div class="eyebrow">Experience</div><div><h2>Where I have worked.</h2></div></div>
+<div class="job"><div class="side">2024 — Present<br>New York</div><div><h3>Applied AI · Morgan Stanley</h3><p>Director for the GenAI Platform and Tech Lead across document extraction, harness optimization, entity enrichment, and classification.</p></div></div>
+<div class="job"><div class="side">2022 — 2024<br>Bengaluru</div><div><h3>Senior Associate, NLP · Morgan Stanley</h3><p>Fine-tuned document NER to 96.46% accuracy and reduced PDF volume by 35% through duplicate detection.</p></div></div>
+<div class="job"><div class="side">2020 — 2023<br>Bengaluru</div><div><h3>Associate, Full Stack Developer · Morgan Stanley</h3><p>Led Advanced Lending Platform work across React, TypeScript, and Java Spring Boot.</p></div></div>
+<div class="job"><div class="side">May — Jul 2019</div><div><h3>Data Extraction Intern · Fidelity Investments</h3><p>Built a handwritten text recognition model from scratch for structured forms.</p></div></div>
+</section>
 
-      <article class="project featured">
-        <div>
-          <p class="kicker">Director · Applied AI · Oct 2024—Present</p>
-          <h3>GenAI Platform</h3>
-          <p class="summary">Consolidated four AI capabilities into centralized, fully in-house, on-prem platforms so teams could adopt GenAI through reusable patterns instead of rebuilding the same foundations for every use case.</p>
-          <div class="case">
-            <div><b>Problem</b><p>Use-case teams were recreating retrieval, extraction, and agent plumbing.</p></div>
-            <div><b>Approach</b><p>Shared platform capabilities, common patterns, and reusable building blocks.</p></div>
-            <div><b>Outcome</b><p>GenAI access and patterns enabled for 100+ developers.</p></div>
-          </div>
-          <div class="tags"><span class="tag">Platform engineering</span><span class="tag">Agentic RAG</span><span class="tag">On-prem AI</span><span class="tag">Developer enablement</span></div>
-        </div>
-        <div class="diagram" aria-label="GenAI platform diagram">
-          <div class="node">Developer use cases<small>Many teams, one foundation</small></div><div class="arrow">↓</div>
-          <div class="split"><div class="node">Extraction</div><div class="node">Retrieval</div><div class="node">Agents</div><div class="node">Evaluation</div></div><div class="arrow">↓</div>
-          <div class="node">In-house GenAI platform<small>Reusable patterns, shared controls</small></div>
-        </div>
-      </article>
+<section><div class="head"><div class="eyebrow">Earlier projects</div><div><h2>Before the platform years.</h2></div></div>
+<div class="projects">
+<a class="project" href="https://github.com/Sohamraje137/Traffic-Sign-Recognition"><h3>Traffic Sign Recognition ↗</h3><p>Computer vision for road-sign classification.</p></a>
+<a class="project" href="https://github.com/Sohamraje137/COVID-19-Classification-Challenge"><h3>COVID-19 Classification ↗</h3><p>Medical image classification challenge.</p></a>
+<a class="project" href="https://github.com/Sohamraje137/Parking-Lot-Management"><h3>Parking Lot Management ↗</h3><p>Computer-vision parking workflow.</p></a>
+<a class="project" href="https://github.com/Sohamraje137/Disaster-Prediction-and-Management"><h3>Disaster Prediction &amp; Management ↗</h3><p>Prediction and response tooling.</p></a>
+<a class="project" href="https://github.com/Sohamraje137/Trekko"><h3>Trekko ↗</h3><p>Travel and trekking product experiment.</p></a>
+<a class="project" href="https://github.com/Sohamraje137/Mini-C-Compiler"><h3>Mini C Compiler ↗</h3><p>Compiler construction project.</p></a>
+<a class="project" href="https://github.com/Sohamraje137/HAMFAST"><h3>HAMFAST ↗</h3><p>Systems and performance experiment.</p></a>
+<a class="project" href="https://github.com/Sohamraje137/Online-Shopping-Hub"><h3>Online Shopping Hub ↗</h3><p>Full-stack commerce application.</p></a>
+</div></section>
 
-      <article class="project">
-        <div>
-          <p class="kicker">Tech Lead · Applied AI · Oct 2024—Present</p>
-          <h3>Document Extraction</h3>
-          <p class="summary">Agentic extraction for credit agreements, financials, LSAs, SFAs, IC memos, and borrowing bases, using document-set retrieval to find the right context before extracting structured data.</p>
-          <div class="case">
-            <div><b>Problem</b><p>Important fields are buried across long, inconsistent document sets.</p></div>
-            <div><b>Approach</b><p>Agentic RAG over Postgres vectors with LangGraph, Claude Agent SDK, and ReAct.</p></div>
-            <div><b>Outcome</b><p>A reusable extraction path across multiple financial document types.</p></div>
-          </div>
-          <div class="tags"><span class="tag">LangGraph</span><span class="tag">Claude Agent SDK</span><span class="tag">ReAct</span><span class="tag">Postgres vectors</span></div>
-        </div>
-        <div class="diagram" aria-label="Document extraction pipeline">
-          <div class="node">Document set<small>Agreements · Financials · Memos</small></div><div class="arrow">↓</div>
-          <div class="node">Retrieve relevant context<small>Vector search + agent reasoning</small></div><div class="arrow">↓</div>
-          <div class="node">Structured extraction<small>Fields ready for downstream systems</small></div>
-        </div>
-      </article>
+<section><div class="head"><div class="eyebrow">Skills</div><div><h2>What I bring.</h2></div></div>
+<div class="skills">
+<div class="skill"><h3>Applied AI</h3><p>LangGraph, Claude Agent SDK, Agentic RAG, ReAct agents, Graph RAG, evaluation harnesses, prompt and tool optimization.</p></div>
+<div class="skill"><h3>NLP &amp; retrieval</h3><p>NER, reranking, ColBERT, cross-encoders, vector search, dense and sparse retrieval, fine-tuning, synthetic data, spaCy.</p></div>
+<div class="skill"><h3>Engineering</h3><p>Python, TypeScript, React, SQL, C++, Java, FastAPI, Spring Boot, micro-frontends, API design.</p></div>
+<div class="skill"><h3>Education</h3><p>B.Tech in Computer Engineering, National Institute of Technology Karnataka, Surathkal. JEE Mains rank 2415, Karnataka CET rank 118.</p></div>
+</div></section>
 
-      <article class="project">
-        <div>
-          <p class="kicker">Tech Lead · Applied AI · Mar 2026—Present</p>
-          <h3>Self-Improving Harness Optimization</h3>
-          <p class="summary">A harness that develops prompts and tools from training ground truth and documents, then automatically tunes RAG hyperparameters in a test-set-scored loop.</p>
-          <div class="case">
-            <div><b>Problem</b><p>Prompt and retrieval tuning often depends on intuition and manual trial.</p></div>
-            <div><b>Approach</b><p>Score chunking, retrieval, and dense/sparse choices against ground truth.</p></div>
-            <div><b>Outcome</b><p>Domain questions surface gaps between model and business understanding.</p></div>
-          </div>
-          <div class="tags"><span class="tag">Evaluation</span><span class="tag">Prompt optimization</span><span class="tag">RAG tuning</span><span class="tag">Human expertise</span></div>
-        </div>
-        <div class="diagram" aria-label="Evaluation harness loop">
-          <div class="node">Ground truth + documents</div><div class="arrow">↓</div>
-          <div class="split"><div class="node">Prompts</div><div class="node">Tools</div><div class="node">Chunking</div><div class="node">Retrieval</div></div><div class="arrow">↓</div>
-          <div class="node">Score → question experts → rebuild</div>
-        </div>
-      </article>
-
-      <article class="project">
-        <div>
-          <p class="kicker">Tech Lead · Applied AI</p>
-          <h3>Entity Enrichment</h3>
-          <p class="summary">Candidate retrieval and reranking for ambiguous entity matches, combining vector search, cross-encoders, ColBERT MaxSim, and LLM adjudication.</p>
-          <div class="case">
-            <div><b>Problem</b><p>Similar names and incomplete records make exact matching unreliable.</p></div>
-            <div><b>Approach</b><p>Retrieve broadly, rerank precisely, adjudicate only ambiguous cases.</p></div>
-            <div><b>Outcome</b><p>Combined approach surpassed Splink accuracy.</p></div>
-          </div>
-          <div class="tags"><span class="tag">Entity resolution</span><span class="tag">ColBERT</span><span class="tag">Cross-encoders</span><span class="tag">Vector DB</span></div>
-        </div>
-        <div class="diagram" aria-label="Entity enrichment pipeline">
-          <div class="node">Ambiguous entity</div><div class="arrow">↓</div>
-          <div class="node">Candidate retrieval<small>Vectors + Postgres</small></div><div class="arrow">↓</div>
-          <div class="node">Rerank + adjudicate<small>Cross-encoder · ColBERT · LLM</small></div>
-        </div>
-      </article>
-
-      <article class="project">
-        <div>
-          <p class="kicker">Tech Lead · NLP</p>
-          <h3>Classification Model Training</h3>
-          <p class="summary">Fine-tuned a small Laya model for email classification and reranking through synthetic data generation, logit manipulation, and occlusion probes.</p>
-          <div class="case">
-            <div><b>Problem</b><p>Large-model quality with a much smaller deployment footprint.</p></div>
-            <div><b>Approach</b><p>Synthetic data, targeted fine-tuning, and model-behaviour probes.</p></div>
-            <div><b>Outcome</b><p>Accuracy on par with GPT-6-Luna, deployed on CPU with no GPU.</p></div>
-          </div>
-          <div class="tags"><span class="tag">Fine-tuning</span><span class="tag">Synthetic data</span><span class="tag">Reranking</span><span class="tag">CPU inference</span></div>
-        </div>
-        <div class="diagram" aria-label="Classification model pipeline">
-          <div class="node">Synthetic training data</div><div class="arrow">↓</div>
-          <div class="node">Small-model fine-tuning<small>Logits + occlusion probes</small></div><div class="arrow">↓</div>
-          <div class="node">CPU deployment<small>Classification + reranking</small></div>
-        </div>
-      </article>
-    </section>
-
-    <section id="experience" class="reveal">
-      <p class="section-label">Experience</p>
-      <h2>Experience</h2>
-      <div class="experience">
-        <article class="job">
-          <div class="date">2024—Present<br>New York</div>
-          <div><h3>Applied AI <span>· Morgan Stanley</span></h3>
-          <ul><li>Director for the GenAI Platform and Tech Lead across document extraction, harness optimization, entity enrichment, and classification.</li><li>Build agentic RAG, retrieval, reranking, evaluation, and reusable platform patterns for financial document workflows.</li></ul></div>
-        </article>
-        <article class="job">
-          <div class="date">2022—2024<br>Bengaluru</div>
-          <div><h3>Senior Associate, NLP <span>· Morgan Stanley</span></h3>
-          <ul><li>Fine-tuned a spaCy NER model to 96.46% accuracy for document extraction.</li><li>Used Jaccard similarity to flag duplicate notices and reduce PDF volume by 35%.</li></ul></div>
-        </article>
-        <article class="job">
-          <div class="date">2020—2023<br>Bengaluru</div>
-          <div><h3>Associate, Full Stack Developer <span>· Morgan Stanley</span></h3>
-          <ul><li>Led Advanced Lending Platform build-out across React/TypeScript front end and Java Spring Boot APIs.</li><li>Drove micro-frontend work from monolith toward microservices and reduced screen load times through query optimization and threading.</li></ul></div>
-        </article>
-        <article class="job">
-          <div class="date">May—Jul 2019</div>
-          <div><h3>Data Extraction Intern <span>· Fidelity Investments</span></h3>
-          <ul><li>Built a handwritten text recognition model from scratch for structured forms.</li><li>Converted handwritten field entries into structured data without an off-the-shelf tool.</li></ul></div>
-        </article>
-      </div>
-    </section>
-
-    <section id="projects" class="reveal">
-      <p class="section-label">Projects</p>
-      <h2>Earlier projects</h2>
-      <p class="lead">Selected open-source and academic work from before the platform years. These are smaller, but they show the same pattern: build the system, measure it, and make the result inspectable.</p>
-      <div class="archive">
-        <a href="https://github.com/Sohamraje137/Traffic-sign-recognition"><p class="meta">Computer vision · TENCON 2019</p><h3>Traffic Sign Recognition ↗</h3><p>CNN classifying 43 traffic-sign classes at 98.67% accuracy, with architecture work reducing latency to one-tenth.</p></a>
-        <a href="https://github.com/Sohamraje137/Covid-Radiography-Challenge"><p class="meta">Deep learning · Explainability</p><h3>COVID-19 Classification ↗</h3><p>VGG19 transfer learning for X-ray classification at 97.198% accuracy, with Grad-CAM highlighting prediction regions.</p></a>
-        <a href="https://github.com/Sohamraje137/Parking-lot-Management"><p class="meta">Web application</p><h3>Parking Lot Management ↗</h3><p>A website for managing parking across a city or area.</p></a>
-        <a href="https://github.com/Sohamraje137/The-Knights-Predict-Manage-Natural-Disaster"><p class="meta">Python · Social impact</p><h3>Disaster Prediction &amp; Management ↗</h3><p>Explored prediction and management approaches for reducing natural-disaster impact.</p></a>
-        <a href="https://github.com/Sohamraje137/TREKKO"><p class="meta">Web design</p><h3>Trekko ↗</h3><p>Early web-design work connected with Trekko Adventures.</p></a>
-        <a href="https://github.com/Sohamraje137/Mini-C-Compiler"><p class="meta">Compilers · C</p><h3>Mini C Compiler ↗</h3><p>A C compiler built using Flex and Yacc.</p></a>
-        <a href="https://github.com/Sohamraje137/HAMFAST"><p class="meta">Algorithms · C</p><h3>HAMFAST ↗</h3><p>Implementation of the HAMFAST paper using bit counting and lookup tables.</p></a>
-        <a href="https://github.com/Sohamraje137/OnlineShoppingHub"><p class="meta">Java · Software engineering</p><h3>Online Shopping Hub ↗</h3><p>Software-engineering project exploring an online shopping system.</p></a>
-      </div>
-    </section>
-
-    <section id="skills" class="reveal">
-      <p class="section-label">Skills</p>
-      <h2>Skills &amp; education</h2>
-      <div class="skills">
-        <div class="skill"><h3>Applied AI</h3><p>LangGraph, Claude Agent SDK, Agentic RAG, ReAct agents, Graph Engineering, Graph RAG, evaluation harnesses, prompt and tool optimization.</p></div>
-        <div class="skill"><h3>NLP &amp; retrieval</h3><p>NER, reranking, ColBERT, cross-encoders, vector search, dense/sparse retrieval, fine-tuning, synthetic data, spaCy.</p></div>
-        <div class="skill"><h3>Engineering</h3><p>Python, TypeScript, React, SQL, C++, Java, FastAPI, Spring Boot, Vavr, micro-frontends, API design.</p></div>
-        <div class="skill"><h3>Product judgement</h3><p>Platform reuse, developer enablement, measurable outcomes, failure-mode design, and systems other teams can adopt.</p></div>
-      </div>
-      <div class="education">
-        <div class="panel"><h3>National Institute of Technology Karnataka, Surathkal</h3><p>B.Tech in Computer Engineering. Earlier leadership included Head of Marketing for Hackverse 2020 and Media Manager for Incident 2020.</p></div>
-        <div class="panel">
-          <div class="rank"><span>JEE Mains · All India</span><b>2415</b></div>
-          <div class="rank"><span>JEE Advanced · All India</span><b>14467</b></div>
-          <div class="rank"><span>Karnataka CET · State</span><b>118</b></div>
-        </div>
-      </div>
-    </section>
-
-    <section id="contact" class="reveal">
-      <div class="contact">
-        <p class="section-label" style="color:var(--warm-soft)">Contact</p>
-        <h2>Building AI for difficult documents?</h2>
-        <p>I am interested in Applied AI work where retrieval quality, evaluation, domain expertise, and product engineering all matter. If that sounds like your problem, I would like to hear about it.</p>
-        <div class="actions">
-          <a class="button" href="mailto:sohampatil798@gmail.com">Email me</a>
-          <a class="button secondary" href="https://www.linkedin.com/in/soham-shashikant-patil-a63b64133/">LinkedIn</a>
-          <a class="button secondary" href="https://github.com/Sohamraje137">GitHub</a>
-        </div>
-      </div>
-      <footer><span>© <span id="year"></span> Soham Patil</span><span>Designed and built as a static GitHub Pages site.</span></footer>
-    </section>
-  </main>
-<a class="to-top" id="toTop" href="#about" aria-label="Back to top">↑</a>
-</div>
-<script>
-document.getElementById('year').textContent = new Date().getFullYear();
-const progress=document.getElementById('progress'), toTop=document.getElementById('toTop');
-addEventListener('scroll',()=>{const h=document.documentElement;const max=h.scrollHeight-h.clientHeight;progress.style.width=(max?h.scrollTop/max*100:0)+'%';toTop.classList.toggle('show',h.scrollTop>700);},{passive:true});
-const sections=[...document.querySelectorAll('main section[id]')];
-const links=[...document.querySelectorAll('nav a')];
-const spy=new IntersectionObserver(entries=>{
-  entries.forEach(entry=>{
-    if(entry.isIntersecting){
-      links.forEach(link=>link.classList.toggle('active',link.getAttribute('href')==='#'+entry.target.id));
-    }
-  });
-},{rootMargin:'-35% 0px -55% 0px'});
-sections.forEach(section=>spy.observe(section));
-const reveal=new IntersectionObserver(entries=>{
-  entries.forEach(entry=>{ if(entry.isIntersecting){ entry.target.classList.add('visible'); reveal.unobserve(entry.target); }});
-},{threshold:.08});
-document.querySelectorAll('.reveal').forEach(el=>reveal.observe(el));
-</script>
-</body>
-</html>
+<section id="contact" class="contact"><div class="eyebrow">Contact</div><h2>Let’s build something useful.</h2><p>For Applied AI, document intelligence, retrieval systems, or platform work, reach me directly.</p><div class="actions"><a class="button primary" href="mailto:sohampatil137@gmail.com">Email me</a><a class="button" href="https://www.linkedin.com/in/soham-patil-137/">LinkedIn ↗</a><a class="button" href="https://github.com/Sohamraje137">GitHub ↗</a></div></section>
+</main>
+<footer><div class="wrap foot"><span>© <span id="year"></span> Soham Patil</span><span>New York · Applied AI · Full-stack</span></div></footer>
+<script>document.getElementById('year').textContent=new Date().getFullYear()</script>
+</body></html>
